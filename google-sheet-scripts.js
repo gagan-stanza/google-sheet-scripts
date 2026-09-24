@@ -4,22 +4,25 @@ var SHEET_A = "1KHXqh8eXYKF4dWPY51Z7p7N1X60MaHkTNHKmT2TIgRo"; // Sheet: "All_Inf
 // ===== TAB NAMES =====
 var SHEET_A_TAB_A = "LiveBooking_IMPORT"; // Sheet: "All_Information" >> Tab: "LiveBooking_IMPORT"
 var SHEET_A_TAB_B = "LiveBooking_Import_MIRROR"; // Sheet: "All_Information" >> Tab: "LiveBooking_Import_MIRROR"
+var SHEET_A_TAB_C = "LiveOccupancy_IMPORT"; // Sheet: "All_Information" >> Tab: "LiveOccupancy_IMPORT"
+var SHEET_A_TAB_D = "LiveOccupancy_Import_MIRROR"; // Sheet: "All_Information" >> Tab: "LiveOccupancy_Import_MIRROR"
 
 // ===== FUNCTIONS =====
 function MIRROR() {
   var ss = SpreadsheetApp.openById(SHEET_A);
-  var source = ss.getSheetByName(SHEET_A_TAB_A);
-  var destination = ss.getSheetByName(SHEET_A_TAB_B);
 
-  // Get only columns A-G from the source tab
+  mirrorColumns(ss, SHEET_A_TAB_A, SHEET_A_TAB_B, 7);
+  mirrorColumns(ss, SHEET_A_TAB_C, SHEET_A_TAB_D, 16);
+}
+
+function mirrorColumns(ss, sourceTabName, destinationTabName, numCols) {
+  var source = ss.getSheetByName(sourceTabName);
+  var destination = ss.getSheetByName(destinationTabName);
   var numRows = source.getLastRow();
-  var numCols = 7;
+
   if (numRows === 0) return;
+
   var data = source.getRange(1, 1, numRows, numCols).getValues();
-
-  // Clear only columns A-G in the destination tab
   destination.getRange(1, 1, numRows, numCols).clearContent();
-
-  // Copy data into destination tab A-G only
   destination.getRange(1, 1, numRows, numCols).setValues(data);
 }
